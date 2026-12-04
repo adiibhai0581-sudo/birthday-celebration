@@ -126,7 +126,7 @@ export default function ShowtimeCountdown({
   songVolume = 0.6,
   redirectTo,
   children,
-  showPreviewButton = true,
+  showPreviewButton = false,
 }: ShowtimeCountdownProps) {
   const router = useRouter();
   const effectiveTarget = targetDate ? new Date(targetDate) : DEFAULT_TARGET;
@@ -356,17 +356,7 @@ export default function ShowtimeCountdown({
         <div className="grain" />
       </div>
 
-      {showPreviewButton && (
-        <button
-          type="button"
-          className="preview-btn"
-          onClick={triggerUnlock}
-          aria-label="Preview curtain reveal"
-        >
-          <span>✨ Preview</span>
-        </button>
-      )}
-
+    
       <div className="lock" id="scene">
         {/* Realistic Curtain Drapery - Layered directly behind the timer with gentle wind wave */}
         <div id="curtain" aria-hidden="true">
@@ -412,16 +402,7 @@ export default function ShowtimeCountdown({
                 />
               </div>
               <div className="hero-caption mt-1 sm:mt-2">countdown to curtain call</div>
-              {showPreviewButton && (
-                <button
-                  type="button"
-                  className="curtain-preview-cta"
-                  onClick={triggerUnlock}
-                  aria-label="Open curtain preview"
-                >
-                  <span>✨ Open Curtain (Preview)</span>
-                </button>
-              )}
+             
             </div>
 
             <div className="perforation" aria-hidden="true" />
